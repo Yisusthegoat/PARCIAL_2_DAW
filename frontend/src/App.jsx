@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { login, register, getStoredToken, saveToken, clearToken } from './api.js'
+import StudentDashboard from './StudentDashboard.jsx'
 
 function App() {
   const [token, setToken] = useState(() => getStoredToken())
@@ -47,25 +48,23 @@ function App() {
   }
 
   return (
-    <main className="auth-page">
-      <section className="auth-card" aria-labelledby="page-title">
+    <main className={token ? 'app-page' : 'auth-page'}>
+      <section className={token ? 'app-shell' : 'auth-card'} aria-labelledby="page-title">
         <header className="brand">
           <div className="brand-mark" aria-hidden="true">DA</div>
           <div>
             <p className="eyebrow">Portal académico</p>
             <h1 id="page-title">Gestión estudiantil</h1>
           </div>
+          {token && (
+            <button className="button button-secondary header-logout" type="button" onClick={handleLogout}>
+              Cerrar sesión
+            </button>
+          )}
         </header>
 
         {token ? (
-          <div className="session-panel">
-            <div className="status-icon" aria-hidden="true">✓</div>
-            <h2>Sesión iniciada</h2>
-            <p>Tu token de acceso está guardado en este navegador.</p>
-            <button className="button button-secondary" type="button" onClick={handleLogout}>
-              Cerrar sesión
-            </button>
-          </div>
+          <StudentDashboard />
         ) : (
           <>
             <div className="intro">

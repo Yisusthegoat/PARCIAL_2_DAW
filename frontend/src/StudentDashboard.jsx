@@ -43,8 +43,23 @@ function StudentDashboard() {
   }, [])
 
   useEffect(() => {
-    loadStudents()
-  }, [loadStudents])
+    let active = true
+
+    getStudents()
+      .then((result) => {
+        if (active) setStudents(Array.isArray(result) ? result : [])
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message || 'No se pudieron cargar los estudiantes.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   function resetForm() {
     setForm(EMPTY_STUDENT)

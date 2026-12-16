@@ -272,6 +272,7 @@ button {
 
 .header-logout {
   min-height: 40px;
+  width: auto;
   margin-left: auto;
   padding: 0 16px;
 }
